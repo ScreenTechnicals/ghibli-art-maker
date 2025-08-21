@@ -1,0 +1,25 @@
+{
+  "name": "ghibli-art-maker",
+  "module": "index.ts",
+  "type": "module",
+  "devDependencies": {
+    "@types/bun": "latest",
+    "@types/figlet": "^1.7.0"
+  },
+  "peerDependencies": {
+    "typescript": "^5.0.0"
+  },
+  "dependencies": {
+    "chalk": "^5.4.1",
+    "figlet": "^1.8.1",
+    "inquirer": "^12.6.1",
+    "replicate": "^1.0.1"
+  },
+  "scripts": {
+    "build": "bun run build-linux && bun run build-windows && bun run build-macos-intel && bun run build-macos-arm",
+"build-linux": "bun build --compile --minify-whitespace --minify-syntax --target bun --outfile ./dist/linux/ghibli-art-cli ./index.ts",
+"build-windows": "bun build --compile --minify-whitespace --minify-syntax --target bun-windows-x64 --outfile ./dist/windows/ghibli-art-cli.exe ./index.ts",
+"build-macos-intel": "bun build --compile --minify-whitespace --minify-syntax --target bun-darwin-x64 --outfile ./dist/macos/ghibli-art-cli ./index.ts",
+"build-macos-arm": "bun build --compile --minify-whitespace --minify-syntax --target bun-darwin-arm64 --outfile ./dist/macos/ghibli-art-cli-arm64 ./index.ts"
+  }
+}
